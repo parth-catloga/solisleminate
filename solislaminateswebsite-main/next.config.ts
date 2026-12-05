@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
     viewTransition: true,
+    // Build with one worker: shared hosting (Hostinger) limits memory and processes,
+    // and a build that starts many workers can be stopped without a log.
+    cpus: 1,
   },
   /* API calls go through the src/app/api/proxy route handler */
 
