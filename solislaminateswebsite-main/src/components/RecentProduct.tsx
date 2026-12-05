@@ -59,7 +59,7 @@ export default function RecentProduct() {
               <div className="recentProduct_card transition">
 
                 <div className="h-[322px] md:h-[223px] lg:h-[277px] overflow-hidden">
-                  <a href={`/preview/collection/${p.ProductCode}`}>
+                  <a href={`/preview/collection/${p.ProductCode}.png`}>
                     <Image
                       src={p.fullSheetUrl || "/images/product_img.png"}
                       alt={p.ProuctName || "product"}
@@ -72,7 +72,7 @@ export default function RecentProduct() {
 
                 {/* TEXT */}
                 <div className="product_data text-start mt-[10px]">
-                  <a href={`/preview/collection/${p.ProductCode}`} className="text-[14px] leading-[17px] font-sans -tracking-[0.28px] text-[#929292]">
+                  <a href={`/preview/collection/${p.ProductCode}.png`} className="text-[14px] leading-[17px] font-sans -tracking-[0.28px] text-[#929292]">
                     {p.ProuctName || "Collection"}
                   </a>
 

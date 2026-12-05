@@ -146,7 +146,7 @@ export default function ProductTab() {
                     >
                       <div className="rounded-2xl relative">
                         {/* Link to new preview page structure */}
-                        <a href={`/preview/${formatCategoryForUrl(activeCategoryName)}/${p.ProductCode}`}>
+                        <a href={`/preview/${formatCategoryForUrl(activeCategoryName)}/${p.ProductCode}.jpg`}>
                           <Image
                             src={p.fullSheetUrl || '/images/product_img.png'}
                             alt={p.ProuctName || p.ProductCode}
@@ -158,7 +158,7 @@ export default function ProductTab() {
                       </div>
 
                       <div className="product_data text-start mt-[12px]">
-                        <a href={`/preview/${formatCategoryForUrl(activeCategoryName)}/${p.ProductCode}`}>
+                        <a href={`/preview/${formatCategoryForUrl(activeCategoryName)}/${p.ProductCode}.jpg`}>
                           <p className="text-[13px] text-[#999999]">{activeCategoryName}</p>
                         </a>
                         <h4 className="text-[22px] text-[#1a1a1a] font-[500] mt-[2px]">{p.ProductCode}</h4>
