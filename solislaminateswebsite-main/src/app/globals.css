@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-primary: var(--font-switzer);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-switzer);
+  --font-serif: var(--font-nyghtserif);
+  --font-hendrigo: var(--font-hendrigo);
+}
+
+body {
+  background: #f5f5f5;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50%));
+    /* Move left */
+  }
+}
+
+/* Cursor Logic */
+
+/* By default, hide cursor for non-admin pages (unless overridden) */
+html:not(.admin-mode),
+html:not(.admin-mode) * {
+  cursor: none !important;
+}
+
+/* For admin mode, ensure standard cursor */
+html.admin-mode,
+html.admin-mode * {
+  cursor: auto !important;
+}
+
+/* Base animation */
+.animate-scroll {
+  animation: scroll var(--animation-duration, 40s) linear infinite var(--animation-direction, forwards);
+}
+
+/* BLOG DETAIL PAGE — FULL PX-BASED STYLING */
+
+.blog_detail h1 {
+  @apply text-[48px] leading-[56px] font-serif font-medium text-[#222] mb-[20px];
+}
+
+.blog_detail h2 {
+  @apply text-[42px] leading-[42px] font-semibold text-[#1a1a1a] mb-[20px] -tracking-[.84px];
+}
+
+.blog_detail h3 {
+  @apply text-[42px] leading-[42px] font-semibold text-[#1a1a1a] mb-[20px] mt-[70px] -tracking-[.84px];
+}
+
+.blog_detail p {
+  @apply text-[20px] leading-[24px] text-[#000] mb-[20px];
+}
+
+.blog_detail ul {
+  @apply list-disc pl-[24px] mb-[20px];
+}
+
+.blog_detail li {
+  @apply text-[20px] leading-[24px] text-[#000] mb-[8px];
+}
+
+.blog_detail strong {
+  @apply font-semibold text-[#222];
+}
+
+.blog_detail img {
+  @apply w-full rounded-[16px] my-[30px] object-cover;
+}
+
+.blog_detail blockquote {
+  @apply border-l-[4px] border-[#6B3E2C] pl-[20px] italic text-[#555] text-[18px] leading-[28px] my-[30px];
+}
+
+.blog_detail a {
+  @apply text-[#6B3E2C] underline;
+}
+
+.blog_detail hr {
+  @apply my-[40px] border-[#ddd];
+}
+
+@media (min-width:768px) and (max-width:1024px) {
+  .blog_detail h2 {
+    @apply text-[30px] leading-[30px] font-semibold text-[#1a1a1a] mb-[20px] -tracking-[.6px];
+  }
+
+  .blog_detail h3 {
+    @apply text-[30px] leading-[30px] font-semibold text-[#1a1a1a] mb-[20px] mt-[70px] -tracking-[.6px];
+  }
+
+  .blog_detail p {
+    @apply text-[16px] leading-[19px] text-[#000] mb-[20px] -tracking-[0.32px];
+  }
+
+  .blog_detail li {
+    @apply text-[16px] leading-[19px] text-[#000] mb-[8px] -tracking-[0.32px];
+  }
+
+}
+
+@media (max-width:767px) {
+  .blog_detail h2 {
+    @apply text-[24px] leading-[24px] mb-[10px] -tracking-[.48px];
+  }
+
+  .blog_detail h3 {
+    @apply text-[24px] leading-[24px] mb-[10px] mt-[40px] -tracking-[.48px];
+  }
+
+  .blog_detail p {
+    @apply text-[14px] leading-[17px] mb-[10px] -tracking-[0.28px];
+  }
+
+  .blog_detail li {
+    @apply text-[14px] leading-[17px] mb-[10px] -tracking-[0.28px];
+  }
+}
+
+/* Laminate Page Transition - Falling Sheets */
+.laminate-transition-wrapper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: #f5f1ed;
+}
+
+.laminate-transition-wrapper.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Background overlay that darkens as sheets fall */
+.laminate-bg-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0);
+  z-index: 9998;
+  transition: background 1.5s ease;
+}
+
+.laminate-transition-wrapper.active .laminate-bg-overlay {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Individual laminate sheet - now as rectangular panels */
+.laminate-sheet {
+  position: absolute;
+  height: 180px;
+  border-radius: 8px;
+  transform: translateY(-300px) rotate(0deg);
+  transform-origin: center center;
+  transition: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Shadow underneath each sheet */
+.sheet-shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 10%;
+  width: 80%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.4) 0%, transparent 70%);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.laminate-transition-wrapper.active .sheet-shadow {
+  opacity: 1;
+}
+
+.laminate-transition-wrapper.active .laminate-sheet {
+  animation: fallAndSettle 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fallAndSettle {
+  0% {
+    transform: translateY(-300px) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  60% {
+    transform: translateY(calc(50vh - 90px)) rotate(var(--rotation, 0deg));
+  }
+
+  75% {
+    transform: translateY(calc(50vh - 100px)) rotate(calc(var(--rotation, 0deg) * 0.6));
+  }
+
+  90% {
+    transform: translateY(calc(50vh - 85px)) rotate(calc(var(--rotation, 0deg) * 0.3));
+  }
+
+  100% {
+    transform: translateY(calc(50vh - 90px)) rotate(0deg);
+  }
+}
+
+/* Light wood texture */
+.laminate-texture-wood-light {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  opacity: 0.25;
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 3px,
+      rgba(139, 90, 60, 0.15) 3px,
+      rgba(139, 90, 60, 0.15) 6px),
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 1px,
+      rgba(255, 255, 255, 0.1) 1px,
+      rgba(255, 255, 255, 0.1) 2px);
+  pointer-events: none;
+}
+
+/* Medium wood texture */
+.laminate-texture-wood-medium {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  opacity: 0.3;
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 4px,
+      rgba(74, 40, 23, 0.2) 4px,
+      rgba(74, 40, 23, 0.2) 8px),
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.08) 2px,
+      rgba(255, 255, 255, 0.08) 4px);
+  pointer-events: none;
+}
+
+/* Dark wood texture */
+.laminate-texture-wood-dark {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  opacity: 0.35;
+  background-image:
+    repeating-linear-gradient(0deg,
+      transparent,
+      transparent 5px,
+      rgba(0, 0, 0, 0.15) 5px,
+      rgba(0, 0, 0, 0.15) 10px),
+    repeating-linear-gradient(90deg,
+      transparent,
+      transparent 1px,
+      rgba(255, 255, 255, 0.05) 1px,
+      rgba(255, 255, 255, 0.05) 3px);
+  pointer-events: none;
+}
+
+/* Solid dark texture */
+.laminate-texture-solid-dark {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  opacity: 0.2;
+  background-image:
+    repeating-linear-gradient(45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.03) 10px,
+      rgba(255, 255, 255, 0.03) 20px);
+  pointer-events: none;
+}
+
+/* Woven Beige Texture (Chevron-like) */
+.laminate-texture-woven-beige {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background-color: #BCAAA4;
+  /* Base beige */
+  opacity: 0.9;
+  background-image:
+    linear-gradient(135deg, rgba(141, 110, 99, 0.4) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(141, 110, 99, 0.4) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(141, 110, 99, 0.4) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(141, 110, 99, 0.4) 25%, transparent 25%);
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+/* Fabric Grey Texture (Fine Crosshatch) */
+.laminate-texture-fabric-grey {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background-color: #9E978E;
+  /* Base taupe/grey */
+  opacity: 0.9;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.1) 2px, rgba(255, 255, 255, 0.1) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.05) 2px, rgba(0, 0, 0, 0.05) 4px);
+  pointer-events: none;
+}
+
+/* Chevron Blue Texture */
+.laminate-texture-chevron-blue {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background-color: #90A4AE;
+  /* Base blue-grey */
+  opacity: 0.95;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%);
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+
+/* Wood grain lines for realistic effect */
+.wood-grain-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  opacity: 0.15;
+  background-image:
+    linear-gradient(0deg,
+      transparent 0%,
+      transparent 48%,
+      rgba(0, 0, 0, 0.1) 49%,
+      rgba(0, 0, 0, 0.1) 51%,
+      transparent 52%,
+      transparent 100%);
+  background-size: 100% 25px;
+  pointer-events: none;
+}
+
+/* Logo container */
+.laminate-logo-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10100;
+  opacity: 0;
+  animation: none;
+}
+
+.laminate-transition-wrapper.active .laminate-logo-container {
+  animation: logoFadeIn 0.8s ease 1.3s forwards;
+}
+
+@keyframes logoFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Exit animation - sheets rise up */
+.laminate-transition-wrapper:not(.active) .laminate-sheet {
+  animation: riseUp 0.7s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+
+@keyframes riseUp {
+  from {
+    transform: translateY(calc(50vh - 90px)) rotate(0deg);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-300px) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.circle-animation:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .5s ease;
+}
+
+.connect_circle .circle-animation:before {
+  border: 2px solid #000;
+  transition: clip-path .6s ease;
+}
+
+.circle-animation:hover:before {
+  clip-path: inset(0 0 0 0);
+}

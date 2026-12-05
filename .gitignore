@@ -1,0 +1,16 @@
+# Never commit secrets, data dumps or big files
+.env
+.env.*
+!.env.example
+*.sql
+*.dump
+deploy/
+01/
+02/
+uploads/
+node_modules/
+.next/
+dist/
+.DS_Store
+.claude/
+*.tsbuildinfo

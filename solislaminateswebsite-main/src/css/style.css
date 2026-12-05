@@ -1,0 +1,67 @@
+
+
+.container{
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+@media (min-width:1025px) {
+    .product_360 .pnlm-container{
+        height: 100% !important;
+        min-height: 700px !important;
+        max-height: 900px !important;
+    }
+}
+
+@media (min-width:768px)  and (max-width:1024px) {
+    .container{
+        padding: 0 40px;
+    }
+
+    .product_360 .pnlm-container{
+    height: 100% !important;
+    min-height: 600px !important;
+}
+}
+
+
+@media (max-width:767px) {
+    .container{
+        padding: 0 16px;
+    }
+
+    .product_detail .container{
+        padding: 0 !important;
+    }
+
+    .product_detail .product_description{
+        padding-right: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+.hero_detail br{
+display: none;
+}
+
+.collection_description  br{
+display: none;
+}
+
+.pnlm-container{
+    height: 440px !important;
+}
+
+
+    .product_360 .pnlm-container{
+    height: 100% !important;
+    min-height: 500px !important;
+}
+
+}
+
+
+.about_section .container , .category_card  .container{
+    padding: 0 !important;
+}
+

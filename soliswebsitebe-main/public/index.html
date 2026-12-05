@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solis Laminates Studio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/modern-normalize@2.0.0/modern-normalize.min.css"
+    />
+    <style>
+      :root {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: #0f172a;
+        background: #eef2ff;
+      }
+      body {
+        margin: 0;
+        padding: 2rem;
+      }
+      h1 {
+        margin-bottom: 0.5rem;
+      }
+      .layout {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      .panel {
+        background: white;
+        border-radius: 1.25rem;
+        padding: 1.5rem;
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      }
+      label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 0.9rem;
+        border: 1px solid #cbd5f5;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        font-family: inherit;
+      }
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+      button {
+        width: 100%;
+        padding: 0.85rem;
+        border-radius: 0.85rem;
+        border: none;
+        background: #2563eb;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      button[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .status {
+        padding: 0.75rem 1rem;
+        border-radius: 0.85rem;
+        background: #eff6ff;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        word-break: break-word;
+      }
+      .entries-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        max-height: 420px;
+        overflow-y: auto;
+      }
+      .entry-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 0.85rem;
+        padding: 0.9rem;
+      }
+      .entry-card h4 {
+        margin: 0 0 0.25rem;
+      }
+      .entry-card pre {
+        margin: 0.5rem 0 0;
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        font-size: 0.8rem;
+        max-height: 150px;
+        overflow: auto;
+      }
+      .tag {
+        display: inline-flex;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      .actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header style="max-width: 960px; margin: 0 auto 2rem; text-align: center">
+      <p class="tag">Internal CMS</p>
+      <h1>Solis Laminates Content Studio</h1>
+      <p>Authenticate, publish entries, and consume them via the REST API.</p>
+    </header>
+
+    <main class="layout" style="max-width: 1100px; margin: 0 auto">
+      <section class="panel">
+        <h2>Authenticate</h2>
+        <div class="status" id="auth-status">Not authenticated.</div>
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="login">Login</option>
+          <option value="register">Register</option>
+        </select>
+        <form id="auth-form">
+          <label>Email</label>
+          <input id="auth-email" type="email" value="demo@solislaminates.com" required />
+          <label>Password</label>
+          <input id="auth-password" type="password" value="password123" required />
+          <label id="display-name-label" style="display: none">Display Name</label>
+          <input id="display-name" type="text" value="Demo User" style="display: none" />
+          <button type="submit">Continue</button>
+        </form>
+        <button id="logout" style="margin-top: 0.5rem; background: #0f172a">Log out</button>
+      </section>
+
+      <section class="panel">
+        <h2>Create Entry</h2>
+        <div class="status" id="entry-status">Authenticate to start posting.</div>
+        <form id="entry-form">
+          <label>Title</label>
+          <input id="entry-title" placeholder="Quarterly update" required />
+          <label>Content</label>
+          <textarea id="entry-content" placeholder="Describe the highlight" required></textarea>
+          <label>Metadata (optional JSON)</label>
+          <textarea id="entry-metadata" placeholder='{"tag":"hero","cta":"shop"}'></textarea>
+          <button type="submit">Publish entry</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Entries</h2>
+        <div class="status" id="entries-status">No data yet.</div>
+        <div class="entries-list" id="entries-list"></div>
+      </section>
+    </main>
+
+    <script>
+      const authStatus = document.getElementById('auth-status');
+      const entriesStatus = document.getElementById('entries-status');
+      const entryStatus = document.getElementById('entry-status');
+      const entriesList = document.getElementById('entries-list');
+      const authForm = document.getElementById('auth-form');
+      const entryForm = document.getElementById('entry-form');
+      const entrySubmit = entryForm.querySelector('button');
+      const logoutBtn = document.getElementById('logout');
+      const modeSelect = document.getElementById('mode');
+      const displayNameInput = document.getElementById('display-name');
+      const displayNameLabel = document.getElementById('display-name-label');
+
+      let accessToken = null;
+      let currentUser = null;
+
+      const toggleMode = () => {
+        const isRegister = modeSelect.value === 'register';
+        displayNameInput.style.display = isRegister ? 'block' : 'none';
+        displayNameLabel.style.display = isRegister ? 'block' : 'none';
+      };
+
+      const setAuthState = (user, token) => {
+        currentUser = user;
+        accessToken = token;
+        if (user && token) {
+          authStatus.textContent = `Signed in as ${user.displayName}`;
+          entryStatus.textContent = 'Ready to publish.';
+          logoutBtn.disabled = false;
+          entrySubmit.disabled = false;
+        } else {
+          authStatus.textContent = 'Not authenticated.';
+          entryStatus.textContent = 'Authenticate to start posting.';
+          logoutBtn.disabled = true;
+          entrySubmit.disabled = true;
+        }
+      };
+
+      const renderEntries = (entries) => {
+        entriesList.innerHTML = '';
+        if (!entries.length) {
+          entriesStatus.textContent = 'No entries yet. Publish one to get started.';
+          return;
+        }
+        entriesStatus.textContent = `Showing ${entries.length} entr${entries.length === 1 ? 'y' : 'ies'}.`;
+
+        entries.forEach((entry) => {
+          const card = document.createElement('article');
+          card.className = 'entry-card';
+
+          const title = document.createElement('h4');
+          title.textContent = entry.title;
+
+          const meta = document.createElement('small');
+          const created = new Date(entry.created_at).toLocaleString();
+          meta.textContent = `${created}${entry.created_by === currentUser?.id ? ' • yours' : ''}`;
+
+          const content = document.createElement('p');
+          content.textContent = entry.content;
+
+          card.appendChild(title);
+          card.appendChild(meta);
+          card.appendChild(content);
+
+          if (entry.metadata) {
+            const metaBlock = document.createElement('pre');
+            metaBlock.textContent = JSON.stringify(entry.metadata, null, 2);
+            card.appendChild(metaBlock);
+          }
+
+          entriesList.appendChild(card);
+        });
+      };
+
+      const fetchEntries = async () => {
+        entriesStatus.textContent = 'Loading entries...';
+        try {
+          const res = await fetch('/api/entries');
+          if (!res.ok) {
+            throw new Error('Failed to load entries');
+          }
+          const json = await res.json();
+          const payload = json.data || json;
+          renderEntries(payload.entries ?? []);
+        } catch (error) {
+          entriesStatus.textContent = error.message;
+        }
+      };
+
+      authForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const mode = modeSelect.value;
+        const endpoint = mode === 'register' ? '/api/auth/register' : '/api/auth/login';
+        const payload = {
+          email: document.getElementById('auth-email').value,
+          password: document.getElementById('auth-password').value,
+        };
+        if (mode === 'register') {
+          payload.displayName = displayNameInput.value || 'User';
+        }
+
+        authStatus.textContent = mode === 'register' ? 'Creating account...' : 'Signing in...';
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const json = await res.json();
+          const responseData = json.data || json;
+          if (!res.ok) {
+            throw new Error(json.message || 'Authentication failed');
+          }
+          setAuthState(responseData.user, responseData.accessToken);
+          entriesStatus.textContent = 'Authenticated. Refreshing data...';
+          await fetchEntries();
+        } catch (error) {
+          setAuthState(null, null);
+          authStatus.textContent = error.message;
+        }
+      });
+
+      entryForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!accessToken) {
+          entryStatus.textContent = 'You must login first.';
+          return;
+        }
+        entryStatus.textContent = 'Publishing entry...';
+        let metadata = null;
+        const metadataRaw = document.getElementById('entry-metadata').value.trim();
+        if (metadataRaw) {
+          try {
+            metadata = JSON.parse(metadataRaw);
+          } catch (error) {
+            entryStatus.textContent = 'Metadata must be valid JSON.';
+            return;
+          }
+        }
+        try {
+          const res = await fetch('/api/entries', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({
+              title: document.getElementById('entry-title').value,
+              content: document.getElementById('entry-content').value,
+              metadata,
+            }),
+          });
+          const json = await res.json();
+          const payload = json.data || json;
+          if (!res.ok) {
+            throw new Error(json.message || 'Failed to publish');
+          }
+          if (!payload.entry) {
+            throw new Error('Unexpected response format');
+          }
+          entryStatus.textContent = 'Entry published!';
+          entryForm.reset();
+          await fetchEntries();
+        } catch (error) {
+          entryStatus.textContent = error.message;
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        setAuthState(null, null);
+        authStatus.textContent = 'Signed out.';
+      });
+
+      modeSelect.addEventListener('change', toggleMode);
+      toggleMode();
+      setAuthState(null, null);
+      fetchEntries();
+    </script>
+  </body>
+</html>
