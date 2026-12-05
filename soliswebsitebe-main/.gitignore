@@ -78,7 +78,6 @@ coverage/
 .eslintcache
 .stylelintcache
 postman
-package-lock.json
 
 # Uploaded files (stored on the server, not in git)
 uploads/
