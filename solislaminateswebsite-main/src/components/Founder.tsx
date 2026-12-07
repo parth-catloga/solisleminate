@@ -78,47 +78,6 @@ export default function Founder() {
                     </h3>
                 </SlideUp>
 
-                <div className="flex gap-[20px] md:gap-[22px] flex-col-reverse md:flex-row items-center justify-between">
-
-                    {/* LEFT TEXT BLOCK */}
-                    <SlideUp isInView={isInView} delay={0.2}>
-                        <div className="max-w-[371px] lg:max-w-[503px]">
-                            <h3 className=" text-[26px] md:text-[36px] lg:text-[38px] font-[400] leading-[26px] md:leading-[36px] lg:leading-[40px] font-sans -tracking-[0.52px] md:-tracking-[0.72px]  lg:-tracking-[.76px] mb-[4px]">
-                                Mr. Jonathan D. Howard
-                            </h3>
-                            <p className="text-[18px] md:text-[20px] leading-[18px]  md:leading-[25px] text-[#1a1a1a] font-sans -tracking-[0.4px]  mb-[10px] md:mb-[52px]">
-                                Founder & CEO
-                            </p>
-
-                            <p className="text-[15px] md:text-[20px] leading-[15px] md:leading-[25px] text-[#1a1a1a] font-sans -tracking-[0.30px] md:-tracking-[0.4px] mb-[15px] md:mb-[25px]">
-                                His journey began with a dream: to bring elegance into the everyday.
-                            </p>
-
-                            <p className="text-[15px] md:text-[20px] leading-[15px] md:leading-[25px] text-[#1a1a1a] font-sans -tracking-[0.30px] md:-tracking-[0.4px] mb-[15px] md:mb-[25px]">
-                                Through refined textures and carefully curated tones, he built Solis as a quiet expression
-                                of luxury where material, design, and feeling meet.
-                            </p>
-
-                            <p className="text-[15px] md:text-[20px] leading-[15px] md:leading-[25px] text-[#1a1a1a] font-sans -tracking-[0.30px] md:-tracking-[0.4px] mb-[15px] md:mb-[25px]">
-                                He believes true beauty lives in simplicity...
-                            </p>
-                        </div>
-                    </SlideUp>
-
-                    {/* IMAGE */}
-                    <SlideUp isInView={isInView} delay={0.3}>
-                        <div className="relative  rounded-[10px] overflow-hidden ">
-                            <Image
-                                src="/images/founder.jpg"
-                                alt="Founder"
-                                width={558}
-                                height={505}
-                                className="object-cover w-full md:w-[505px] h-[300px] md:h-[558px]"
-                            />
-                        </div>
-                    </SlideUp>
-
-                </div>
             </div>
 
             <div className="container">
