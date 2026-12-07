@@ -11,37 +11,53 @@ export default function Founder() {
 
     const founders = [
         {
-            name: "Mr. Richard Allen",
+            name: "Mr. Parth Patel",
             title: "Founder & CEO",
-            image: "/images/founder.jpg",
+            image: "/images/parth.png",
             desc1: "His journey began with a dream: to bring elegance into the everyday.",
             desc2:
                 "Through refined textures and carefully curated tones, he built Solis as a quiet expression of luxury where material, design, and feeling meet.",
         },
         {
-            name: "Mr. Richard Allen",
+            name: "Mr. Savan Patel",
             title: "Founder & CEO",
-            image: "/images/founder.jpg",
+            image: "/images/savan.jpg",
             desc1: "His journey began with a dream: to bring elegance into the everyday.",
             desc2:
                 "Through refined textures and carefully curated tones, he built Solis as a quiet expression of luxury where material, design, and feeling meet.",
         },
         {
-            name: "Mr. Richard Allen",
+            name: "Mr. Rashik Patel",
             title: "Founder & CEO",
-            image: "/images/founder.jpg",
+            image: "/images/rashik.png",
             desc1: "His journey began with a dream: to bring elegance into the everyday.",
             desc2:
                 "Through refined textures and carefully curated tones, he built Solis as a quiet expression of luxury where material, design, and feeling meet.",
         },
         {
-            name: "Mr. Richard Allen",
+            name: "Mr. Suresh Patel",
             title: "Founder & CEO",
-            image: "/images/founder.jpg",
+            image: "/images/suresh.png",
             desc1: "His journey began with a dream: to bring elegance into the everyday.",
             desc2:
                 "Through refined textures and carefully curated tones, he built Solis as a quiet expression of luxury where material, design, and feeling meet.",
         },
+        {
+            name: "Mr. Sanjay Patel",
+            title: "Founder & CEO",
+            image: "/images/sanjay.png",
+            desc1: "His journey began with a dream: to bring elegance into the everyday.",
+            desc2:
+                "Through refined textures and carefully curated tones, he built Solis as a quiet expression of luxury where material, design, and feeling meet.",
+        },
+        {
+            name: "Mr. Kirit Patel",
+            title: "Founder & CEO",
+            image: "/images/kirit.png",
+            desc1: "His journey began with a dream: to bring elegance into the everyday.",
+            desc2:
+                "Through refined textures and carefully curated tones, he built Solis as a quiet expression of luxury where material, design, and feeling meet.",
+        }
     ];
 
     return (
